@@ -193,6 +193,8 @@ td.co select.software[data-sw=""] { border-style: dashed; font-weight: 600; }
 td.co select.software { field-sizing: content; padding: 0 18px 0 8px; background-position: right 4px center; }
 td.co .co-in { column-gap: 4px; }
 td.co .pills { display: inline-flex; gap: 4px; flex: none; }
+td.co .co-in > .co-brk { flex: 0 0 100%; height: 0; }
+td.co .co-in > input[id^="name-"] { flex: 1 1 0 !important; min-width: 90px; }
 td.co .co-in input.vatno { flex: 0 0 112px !important; width: 112px; min-height: 24px; height: 24px; padding: 0 8px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0; border-radius: 999px; border: 1px dashed var(--line); background: transparent; color: var(--ink); }
 td.co .co-in input.vatno:not(:placeholder-shown) { border-style: solid; background: var(--surface-2); }
 td.co .co-in input.vatno:hover, td.co .co-in input.vatno:focus { border-color: var(--muted); }
@@ -1639,7 +1641,9 @@ function makeRow(id) {
   const vn = document.createElement("input"); vn.type = "text"; vn.className = "vatno"; vn.id = "vn-" + id; vn.placeholder = "VAT no."; vn.setAttribute("aria-label", "VAT number"); vn.inputMode = "text"; vn.autocomplete = "off"; vn.spellcheck = false; vn.maxLength = 20;
   vn.addEventListener("change", () => { const v = vn.value.replace(/\s+/g, " ").trim().toUpperCase(); vn.value = v; if (v !== (jobs.get(id).vatno || "")) patch(id, { vatno: v }); });
   vn.addEventListener("keydown", e => { if (e.key === "Enter") vn.blur(); });
-  const pills = document.createElement("span"); pills.className = "pills"; pills.append(sw, vs, vn);
+  const pills = document.createElement("span"); pills.className = "pills"; pills.append(sw, vs);
+  const brk = document.createElement("span"); brk.className = "co-brk";
+  name.after(vn); mbadge.after(brk);
   coIn.append(pills);
   const cells = [st, com, pre, rev, when].map(el => { const c = td(); c.append(el); return c; });
   cells[4].className = "whencell";
